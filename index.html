@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Ghor-er Gari — Home Delivery Dash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ghor-er Gari home">
+        <span class="brand-mark">ঘর</span>
+        <span><strong>Ghor-er Gari</strong><small>HOME DELIVERY DASH</small></span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> A very small car. A very big house.</div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="game-layout">
+      <div class="play-column">
+        <div class="game-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE BOSE FAMILY HOME</div>
+            <h1>Cholo, bari ghuri! <span>🏠</span></h1>
+            <p>Your little car is the family’s favorite ride. Pick everyone up and get them where they’re going.</p>
+          </div>
+          <div class="level-pill"><span>✦</span> <b id="levelText">DAY 01</b><i>•</i><span id="missionLabel">FAMILY PICKUP</span></div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="1000" height="650" aria-label="Top-down house driving game"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip"><span class="hud-icon">◷</span><span id="timer">00:00</span></div>
+            <div class="hud-chip passengers-chip"><span class="hud-icon">♟</span><span id="passengers">0</span><span class="hud-divider"></span><span class="seat-dots" id="seatDots"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="direction-banner" id="directionBanner"><span class="direction-arrow">↗</span><span id="directionText">Go find the family!</span></div>
+          <div class="dialogue-bubble" id="dialogueBubble"><span class="dialogue-avatar">👵🏽</span><span id="dialogueText">"আস্তে চালা, বাবু!"</span><span class="sound-wave">···</span></div>
+          <div class="start-overlay" id="startOverlay">
+            <div class="start-card">
+              <div class="start-sticker">🚙</div>
+              <span class="eyebrow">A LITTLE BENGALI HOUSE ADVENTURE</span>
+              <h2>Family, meet your<br><em>new chauffeur.</em></h2>
+              <p>Pick up 1, 2, or all 4 family members. Then drive them across the house to where they need to be.</p>
+              <button id="startButton" class="primary-button">Start the engine <span>→</span></button>
+              <small>WASD / arrow keys to drive · E / Space to pick up or drop off</small>
+            </div>
+          </div>
+          <div class="finish-overlay hidden" id="finishOverlay">
+            <div class="finish-card"><div class="finish-emoji">🎉</div><span class="eyebrow">MISSION COMPLETE</span><h2>Shobai pouchhe gechhe!</h2><p id="finishSummary">The whole family made it safely.</p><div class="finish-stats"><span>DELIVERIES <b id="finishDeliveries">0</b></span><span>TIME <b id="finishTime">00:00</b></span></div><button id="replayButton" class="primary-button">Drive again <span>↻</span></button></div>
+          </div>
+        </div>
+        <div class="map-footer">
+          <div class="legend"><span><i class="legend-dot pickup"></i> PICK UP</span><span><i class="legend-dot destination"></i> DROP OFF</span><span><i class="legend-car">🚙</i> YOU</span></div>
+          <div class="map-note"><span class="sparkle">✳</span> Mind the furniture, chauffeur!</div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="mission-card">
+          <div class="card-label"><span class="card-label-icon">✦</span> YOUR MISSION</div>
+          <h2 id="missionTitle">The family’s<br>waiting!</h2>
+          <p id="missionDescription">Drive to the blue circle in the Living Room to pick up your passengers.</p>
+          <div class="route-line">
+            <div class="route-stop active"><span class="stop-icon">♟</span><span><b id="routeFrom">Living Room</b><small id="routeFromHint">Pick up family</small></span><i class="stop-check">✓</i></div>
+            <div class="route-dash"></div>
+            <div class="route-stop"><span class="stop-icon drop-icon">⌂</span><span><b id="routeTo">Kitchen</b><small id="routeToHint">Drop off family</small></span><i class="stop-check">✓</i></div>
+          </div>
+          <button id="actionButton" class="action-button" disabled><span>◎</span> Get close to the pickup</button>
+        </div>
+
+        <div class="passenger-card">
+          <div class="card-label"><span class="card-label-icon yellow">♙</span> BACK SEAT CREW <span class="seat-count" id="seatCount">0 / 4</span></div>
+          <div class="family-row" id="familyRow"><span class="empty-seat">Your passengers will be right here.</span></div>
+          <div class="seat-meter"><span id="seatMeter"></span></div>
+          <div class="seat-caption"><span>4 comfy seats</span><span>Seatbelts on!</span></div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-top"><span>✿</span><b>FROM THE BACK SEAT</b><span class="quote-dots">···</span></div>
+          <p id="quoteText">“চলো চলো! আমার খুব ক্ষিদে পেয়েছে!”</p>
+          <small id="quoteBy">— Dida, probably</small>
+        </div>
+        <div class="controls-card"><div class="controls-title">HOW TO DRIVE <span>⌘</span></div><div class="control-row"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>or WASD to steer</span></div><div class="control-row"><kbd class="wide-key">E</kbd><span>Pick up / drop off</span><kbd class="wide-key space-key">SPACE</kbd></div></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>Made with love &amp; a little honk. <b>♥</b></span><span>NO SPEED LIMITS IN THE HALLWAY* <i>*grandma says drive slowly</i></span></footer>
+  </main>
+  <div class="mobile-controls" id="mobileControls" aria-label="Touch driving controls"><button data-key="ArrowUp" class="pad-up">▲</button><button data-key="ArrowLeft" class="pad-left">◀</button><button data-key="ArrowDown" class="pad-down">▼</button><button data-key="ArrowRight" class="pad-right">▶</button><button id="mobileAction" class="pad-action">PICK / DROP</button></div>
+  <script src="game.js"></script>
+</body>
+</html>
